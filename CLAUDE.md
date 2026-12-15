@@ -24,7 +24,8 @@ Godot 4.8 (vérifiée le 2026-12-15), GDScript, rendu Mobile, cible Galaxy S25 U
 - `scripts/hud.gd` (`Hud`) : joystick et boutons multi-doigts dessinés, barres, messages.
 - `scripts/main.gd` : construit la salle depuis `data/salle.txt` (GridMap, néons, cuves, particules), environnement (glow, brouillard, flou de profondeur), caméra, arrêt sur image, mort et réapparition. Scène : `scenes/main.tscn`.
 - `data/combat.json` : toutes les valeurs de combat. `data/salle.txt` : `#` mur, `b` muret, `N` mur à néon, `C` caisse, `T` cuve, `H` héros, `M` mutant.
-- `tools/assets.py` : textures et sprites provisoires (+ normal maps, `.import` sans perte). `tools/test_combat.gd` : robot de test. `tools/capture.gd` : capture (xvfb, rendu compatibilité).
+- `sprites/<nom>/<direction>.png` : personnages PixelLab (8 directions), via `tools/pixellab_perso.py` ; suivi dans `docs/SPRITES.md`.
+- `tools/assets.py` : textures provisoires du décor (+ normal maps, `.import` sans perte). `tools/test_combat.gd` : robot de test. `tools/capture.gd` : capture (xvfb, rendu compatibilité).
 
 ## Ailleurs
 - `docs/CONCEPTION.md` : concept, direction artistique, outils. `docs/ETAPEx.md` : cahiers d'étape (lire seulement celui en cours).

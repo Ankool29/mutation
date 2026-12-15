@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dagvfe4jj1elk"
-path="res://.godot/imported/heros.png-0072c5b5c143c76edc01bfb207e70acc.ctex"
+uid="uid://h8mjupbahcnu"
+path="res://.godot/imported/west.png-356beab93b07a87be2fee03f2991a445.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/heros.png"
-dest_files=["res://.godot/imported/heros.png-0072c5b5c143c76edc01bfb207e70acc.ctex"]
+source_file="res://sprites/mutant/west.png"
+dest_files=["res://.godot/imported/west.png-356beab93b07a87be2fee03f2991a445.ctex"]
 
 [params]
 

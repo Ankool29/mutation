@@ -1,4 +1,4 @@
-"""Graphismes provisoires de l'étape 1 : textures 32x32 (+ normal maps) et sprites 48x64.
+"""Graphismes provisoires de l'étape 1 : textures 32x32 (+ normal maps). Les personnages viennent de PixelLab (tools/pixellab_perso.py).
 Dessinés par script pour économiser le quota PixelLab ; remplacés plus tard.
 python3 tools/assets.py  (depuis la racine du dépôt)
 """
@@ -111,76 +111,9 @@ def caisse():
     return Image.fromarray(img, "RGB"), normale(h, 2.0)
 
 
-CONTOUR = (14, 12, 16, 255)
-
-
-def contour(img):
-    a = np.array(img)
-    plein = a[:, :, 3] > 0
-    autour = np.zeros_like(plein)
-    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        autour |= np.roll(np.roll(plein, dy, 0), dx, 1)
-    a[autour & ~plein] = CONTOUR
-    return Image.fromarray(a, "RGBA")
-
-
-def heros():
-    im = Image.new("RGBA", (48, 64), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    # Bras arrière muté (veines violettes)
-    d.rectangle((15, 26, 18, 40), (58, 50, 44))
-    for y in (28, 31, 35, 38):
-        d.point((16 + y % 2, y), (180, 108, 255))
-    # Jambes et bottes
-    d.rectangle((19, 46, 22, 59), (43, 42, 51))
-    d.rectangle((25, 46, 28, 59), (38, 37, 46))
-    d.rectangle((18, 59, 23, 63), (28, 26, 31))
-    d.rectangle((25, 59, 30, 63), (28, 26, 31))
-    # Manteau
-    d.polygon([(17, 24), (31, 24), (33, 50), (15, 50)], (74, 63, 53))
-    d.polygon([(17, 24), (21, 24), (19, 50), (15, 50)], (58, 49, 41))
-    d.rectangle((17, 38, 31, 40), (42, 36, 32))
-    # Tête et capuche
-    d.ellipse((17, 7, 31, 23), (58, 51, 44))
-    d.rectangle((24, 12, 29, 20), (201, 168, 136))
-    d.point((27, 15), (20, 20, 22))
-    # Bras avant, main
-    d.rectangle((27, 27, 31, 36), (74, 63, 53))
-    d.rectangle((30, 35, 32, 38), (201, 168, 136))
-    # Épée
-    d.line((32, 37, 45, 12), (200, 204, 210), 2)
-    d.line((33, 35, 45, 13), (235, 238, 242), 1)
-    d.line((28, 35, 34, 40), (138, 109, 59), 2)
-    return contour(im)
-
-
-def mutant():
-    im = Image.new("RGBA", (48, 64), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rectangle((16, 48, 20, 62), (90, 76, 64))  # jambes fléchies
-    d.rectangle((26, 50, 30, 62), (107, 90, 78))
-    d.rectangle((14, 60, 21, 63), (70, 58, 50))
-    d.rectangle((26, 60, 33, 63), (70, 58, 50))
-    d.ellipse((10, 22, 34, 52), (138, 122, 98))  # torse voûté
-    d.ellipse((10, 22, 22, 50), (112, 98, 80))
-    d.ellipse((27, 24, 40, 37), (154, 135, 106))  # tête en avant
-    d.rectangle((33, 33, 40, 36), (120, 100, 80))  # mâchoire
-    d.point((37, 28), (157, 255, 106))
-    d.point((36, 28), (157, 255, 106))
-    for x, y, r in ((15, 27, 2), (20, 24, 2), (13, 35, 1), (18, 31, 1)):  # pustules
-        d.ellipse((x - r, y - r, x + r, y + r), (124, 255, 79))
-        d.point((x, y), (210, 255, 180))
-    d.line((28, 36, 39, 46), (122, 106, 85), 5)  # bras-griffe
-    for a, b in (((39, 46), (46, 53)), ((40, 44), (47, 48)), ((38, 48), (42, 56))):
-        d.line(a + b, (232, 220, 192), 1)
-    return contour(im)
-
-
 if __name__ == "__main__":
     for nom, f in (("sol", sol), ("mur", mur), ("caisse", caisse)):
         alb, nrm = f()
         sauver(alb, f"textures/{nom}.png")
         sauver(nrm, f"textures/{nom}_n.png")
-    sauver(heros(), "sprites/heros.png", mip=False)
-    sauver(mutant(), "sprites/mutant.png", mip=False)
     print("ok")

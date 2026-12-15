@@ -5,7 +5,8 @@ extends CharacterBody3D
 signal coup_porte(arret: float)
 signal mort
 
-const PIXEL := 1.0 / 32.0  # 32 pixels par mètre
+const PIXEL := 1.0 / 40.0  # sprites PixelLab 64 px : personnage d'environ 1,5 m
+const DIRECTIONS := ["south", "south-east", "east", "north-east", "north", "north-west", "west", "south-west"]
 
 var c: Combattant
 var r: Dictionary
@@ -19,9 +20,13 @@ var pointe := Node3D.new()
 var traine := Trail3D.new()
 var recul := Vector3.ZERO
 var flash := 0.0
+var vues: Array[Texture2D] = []  # une image par direction (ordre de DIRECTIONS)
 
 
-func preparer(reglages: Dictionary, texture: Texture2D, couleur_traine: Color, inclinaison: float) -> void:
+func preparer(reglages: Dictionary, nom: String, couleur_traine: Color, inclinaison: float) -> void:
+	for d in DIRECTIONS:
+		vues.append(load("res://sprites/%s/%s.png" % [nom, d]))
+	var texture := vues[0]
 	r = reglages
 	c = Combattant.new(r)
 	motion_mode = MOTION_MODE_FLOATING
@@ -100,8 +105,8 @@ func _tester_coup() -> void:
 
 
 func _afficher(dt: float) -> void:
-	if absf(face.x) > 0.1:
-		sprite.flip_h = face.x < 0.0  # sprites dessinés tournés vers la droite
+	# south = +Z (vers la caméra), east = +X
+	sprite.texture = vues[posmod(roundi(atan2(face.x, face.z) / (PI / 4.0)), 8)]
 	var teinte := Color.WHITE
 	sprite.position = Vector3.ZERO
 	sprite.scale = Vector3.ONE

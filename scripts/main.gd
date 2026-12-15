@@ -25,8 +25,8 @@ func _ready() -> void:
 	reglages = JSON.parse_string(FileAccess.get_file_as_string("res://data/combat.json"))
 	_environnement()
 	_construire_salle()
-	heros.preparer(reglages.heros, load("res://sprites/heros.png"), Color(0.85, 0.9, 1.0), INCLINAISON)
-	mutant.preparer(reglages.mutant, load("res://sprites/mutant.png"), Color(0.6, 1.0, 0.4), INCLINAISON)
+	heros.preparer(reglages.heros, "heros", Color(0.85, 0.9, 1.0), INCLINAISON)
+	mutant.preparer(reglages.mutant, "mutant", Color(0.6, 1.0, 0.4), INCLINAISON)
 	add_child(heros)
 	add_child(mutant)
 	heros.position = depart_heros
