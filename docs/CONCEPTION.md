@@ -34,7 +34,7 @@ Tactiles en priorité, peu de boutons : joystick, attaque légère, attaque lour
 
 ## Outils
 - **Godot intégré** : `GridMap` + `MeshLibrary` (monde en blocs), `Sprite3D` (personnages), physique Jolt, `AnimationTree`, `GPUParticles3D`, `Trail3D` (nouveau en 4.8, traînées des coups), `WorldEnvironment` (glow, brouillard) et `CameraAttributes` (flou de profondeur), NavigationServer (déplacement des ennemis).
-- **Addons retenus** (GDScript pur) : Virtual Joystick (MarcoFazioRandom/Virtual-Joystick-Godot), Phantom Camera (ramokz/phantom-camera), Godot State Charts (derkork/godot-statecharts) pour l'IA et les états du héros.
+- **Addons envisagés** (GDScript pur) : Virtual Joystick, Phantom Camera, Godot State Charts. Non installés à l'étape 1 : un joystick multi-doigts, une caméra qui suit et des états simples tiennent en quelques lignes. À reprendre si les besoins grossissent (IA de boss, caméra à zones).
 - **Plus tard** : Cyclops Level Builder (formes libres), ProtonScatter (débris), Gaea ou Wave Function Collapse (mode généré).
 - **Contenu** : PixelLab (sprites, textures de tuiles, normal maps, objets).
 

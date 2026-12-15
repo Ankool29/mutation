@@ -1,5 +1,7 @@
 # Étape 1 — Prototype de combat et de rendu
 
+**Statut : En cours**
+
 But : valider la sensation du combat et le rendu HD-2D sur le téléphone, avant tout autre système.
 
 ## Contenu
