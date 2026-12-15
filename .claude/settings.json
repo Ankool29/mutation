@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/*.png)",
+      "Read(./**/*.import)",
+      "Read(./**/*.res)",
+      "Read(./**/*.bin)",
+      "Read(./**/*.glb)",
+      "Read(./tools/sprites/raw/**)"
+    ]
+  }
+}
