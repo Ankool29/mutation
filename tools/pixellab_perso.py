@@ -1,7 +1,8 @@
 """Personnages PixelLab (API v2). Clé dans la variable d'environnement PIXELLAB_API_KEY, jamais dans le dépôt.
 
 python3 tools/pixellab_perso.py creer <nom> "<description>"          -> crée un personnage 8 directions (2 générations)
-python3 tools/pixellab_perso.py animer <nom> <modèle> [directions]   -> anime avec un modèle (2-4 générations par direction)
+python3 tools/pixellab_perso.py animer <nom> <anim> <modèle|"texte:action"> [directions]  -> 2-4 générations par direction
+python3 tools/pixellab_perso.py miroir <nom> <anim>                  -> crée west, south-west, north-west en miroir (gratuit)
 python3 tools/pixellab_perso.py attendre <job_id> [...]              -> attend la fin des tâches
 python3 tools/pixellab_perso.py telecharger <nom>                    -> sprites/<nom>/ (rotations + animations)
 Les identifiants des personnages sont notés dans docs/SPRITES.md.
@@ -58,12 +59,28 @@ def creer(nom, description):
     print(r["background_job_id"])
 
 
-def animer(nom, modele, directions=None):
-    corps = {"character_id": ids()[nom], "template_animation_id": modele, "animation_name": modele}
+def animer(nom, anim, modele, directions=None):
+    d = ids()
+    corps = {"character_id": d[nom], "animation_name": anim}
+    if modele.startswith("texte:"):  # mouvement décrit : un seul mouvement 3D pour toutes les directions
+        corps.update({"mode": "skeleton-v3", "action_description": modele[6:]})
+    else:
+        corps["template_animation_id"] = modele
     if directions:
         corps["directions"] = directions.split(",")
+    if nom + ":" + anim in d:  # ajoute des directions à une animation existante
+        corps["animation_group_id"] = d[nom + ":" + anim]
     r = requete("/animate-character", corps)
-    print(" ".join(r.get("background_job_ids") or [r.get("background_job_id", "")]))
+    d[nom + ":" + anim] = r["animation_group_id"]
+    json.dump(d, open(IDS, "w"), indent=1)
+    print(" ".join(r["background_job_ids"]))
+
+
+def miroir(nom, anim):
+    d = ids()
+    for source in ("east", "south-east", "north-east"):
+        requete("/characters/%s/animations/%s/mirror" % (d[nom], d[nom + ":" + anim]), {"source_direction": source})
+    print("ok miroir", nom, anim)
 
 
 def attendre(*jobs):
@@ -101,4 +118,4 @@ def telecharger(nom):
 
 
 if __name__ == "__main__":
-    {"creer": creer, "animer": animer, "attendre": attendre, "telecharger": telecharger}[sys.argv[1]](*sys.argv[2:])
+    {"creer": creer, "animer": animer, "miroir": miroir, "attendre": attendre, "telecharger": telecharger}[sys.argv[1]](*sys.argv[2:])

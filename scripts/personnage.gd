@@ -20,12 +20,23 @@ var pointe := Node3D.new()
 var traine := Trail3D.new()
 var recul := Vector3.ZERO
 var flash := 0.0
-var vues: Array[Texture2D] = []  # une image par direction (ordre de DIRECTIONS)
+var vues: Array[Texture2D] = []  # image fixe par direction (ordre de DIRECTIONS), si une animation manque
+var anims := {}  # nom -> 8 listes d'images (une par direction)
+var temps_anim := 0.0
 
 
 func preparer(reglages: Dictionary, nom: String, couleur_traine: Color, inclinaison: float) -> void:
 	for d in DIRECTIONS:
 		vues.append(load("res://sprites/%s/%s.png" % [nom, d]))
+	for a in ["breathing_idle", "walking", "legere", "lourde", "attaque", "esquive", "touche", "mort"]:
+		var par_dir := []
+		for d in DIRECTIONS:
+			var images: Array[Texture2D] = []
+			while ResourceLoader.exists("res://sprites/%s/%s/%s_%03d.png" % [nom, a, d, images.size()]):
+				images.append(load("res://sprites/%s/%s/%s_%03d.png" % [nom, a, d, images.size()]))
+			par_dir.append(images)
+		if not par_dir[0].is_empty():
+			anims[a] = par_dir
 	var texture := vues[0]
 	r = reglages
 	c = Combattant.new(r)
@@ -38,7 +49,7 @@ func preparer(reglages: Dictionary, nom: String, couleur_traine: Color, inclinai
 	add_child(forme)
 	sprite.texture = texture
 	sprite.pixel_size = PIXEL
-	sprite.offset.y = texture.get_height() / 2.0  # pieds à l'origine
+	sprite.offset.y = 32.0  # pieds à l'origine (personnage centré dans la toile, pieds ~32 px sous le centre)
 	sprite.shaded = true
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
@@ -106,29 +117,49 @@ func _tester_coup() -> void:
 
 func _afficher(dt: float) -> void:
 	# south = +Z (vers la caméra), east = +X
-	sprite.texture = vues[posmod(roundi(atan2(face.x, face.z) / (PI / 4.0)), 8)]
+	var dir := posmod(roundi(atan2(face.x, face.z) / (PI / 4.0)), 8)
 	var teinte := Color.WHITE
-	sprite.position = Vector3.ZERO
-	sprite.scale = Vector3.ONE
 	traine.emitting = false
+	# Animation : en boucle (attente, marche) ou étirée sur la durée de l'action.
+	var anim := "breathing_idle"
+	var progres := -1.0
+	temps_anim += dt
+	match c.etat:
+		Combattant.Etat.LIBRE:
+			if velocity.length() > 0.3:
+				anim = "walking"
+		Combattant.Etat.ATTAQUE:
+			anim = c.attaque.anim
+			progres = c.t / (c.attaque.anticipation + c.attaque.actif + c.attaque.recuperation)
+		Combattant.Etat.ESQUIVE:
+			anim = "esquive"
+			progres = c.t / r.esquive.duree
+		Combattant.Etat.CHOC:
+			anim = "touche"
+			progres = c.t / r.choc
+		Combattant.Etat.MORT:
+			anim = "mort"
+			progres = minf(c.t, 1.0)
+	var images: Array = anims[anim][dir] if anims.has(anim) else []
+	if images.is_empty():
+		sprite.texture = vues[dir]
+	elif progres < 0.0:
+		sprite.texture = images[int(temps_anim * (10.0 if anim == "walking" else 6.0)) % images.size()]
+	else:
+		sprite.texture = images[mini(int(progres * images.size()), images.size() - 1)]
 	match c.etat:
 		Combattant.Etat.ATTAQUE:
 			var a := c.attaque
-			if c.phase == Combattant.Phase.ANTICIPATION:
-				sprite.position = -face * 0.15 * (c.t / a.anticipation)  # recule avant de frapper
 			# La pointe de l'arme balaie l'arc d'attaque pendant la phase active.
 			var p := clampf((c.t - a.anticipation) / a.actif, 0.0, 1.0)
 			var angle := deg_to_rad(lerpf(-a.angle / 2.0, a.angle / 2.0, p))
 			pointe.position = face.rotated(Vector3.UP, angle) * a.portee * 0.8 + Vector3(0, 0.9, 0)
 			traine.emitting = c.phase == Combattant.Phase.ACTIF
 		Combattant.Etat.ESQUIVE:
-			sprite.scale = Vector3(1.0, 0.75, 1.0)  # roulade
 			if c.invincible():
-				teinte = Color(0.7, 0.75, 1.4)
+				teinte = Color(0.85, 0.9, 1.25)
 		Combattant.Etat.CHOC:
-			teinte = Color(1.0, 0.55, 0.55)
-		Combattant.Etat.MORT:
-			sprite.scale = Vector3(1.0, maxf(1.0 - c.t, 0.0), 1.0)
+			teinte = Color(1.0, 0.6, 0.6)
 	flash -= dt
 	if flash > 0.0:
 		teinte = Color(3.0, 3.0, 3.0)

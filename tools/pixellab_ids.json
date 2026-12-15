@@ -1,1 +1,16 @@
-{"heros": "828c29f9-ba94-4f63-acce-8390ee3bb7e5", "mutant": "e88124c8-b981-4383-825c-9ca10df484b1"}
+{
+ "heros": "828c29f9-ba94-4f63-acce-8390ee3bb7e5",
+ "mutant": "e88124c8-b981-4383-825c-9ca10df484b1",
+ "heros:walking": "42455cea-97b8-43e0-8fed-a620382dcee3",
+ "heros:attente": "4f1b3a8f-c746-42f5-b7dc-6f2c3110316f",
+ "heros:legere": "03d1f6ec-05fe-42e3-8eed-f50e87f007be",
+ "heros:lourde": "342446cf-f2e4-4bfe-90bd-92ce8f1fbb0b",
+ "heros:esquive": "f5dd7a66-ceb1-46ec-b3a9-618c279c2e3d",
+ "heros:touche": "28768675-9c34-4390-89b7-5c80458708e3",
+ "heros:mort": "6ea94622-9a89-4a70-a823-7d71728c658b",
+ "mutant:attente": "cbc9c44f-fecf-4949-bf4c-971584ea64e7",
+ "mutant:walking": "609f36e1-335d-436d-9a03-d681aa922bbd",
+ "mutant:attaque": "802abc4a-1433-4693-ba0f-f49fee321a2d",
+ "mutant:touche": "e434be44-edcc-4579-a1e9-e53b1a03f73d",
+ "mutant:mort": "6842ec0c-7405-49d7-b2e1-99b45da4b98a"
+}
