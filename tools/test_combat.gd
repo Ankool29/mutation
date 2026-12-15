@@ -22,7 +22,7 @@ func _init() -> void:
 	h.avancer(0.01)
 	verifier(not h.invincible(), "pas invincible au tout début")
 	h.avancer(0.1)
-	verifier(h.invincible() and not h.recevoir(10) and h.pv == reg.heros.pv, "coup esquivé")
+	verifier(h.invincible() and h.recevoir(10) == Combattant.Resultat.RATE and h.pv == reg.heros.pv, "coup esquivé")
 	h.avancer(1.0)
 	verifier(h.etat == Combattant.Etat.LIBRE, "fin d'esquive")
 	# Endurance : on finit par ne plus pouvoir frapper, puis elle remonte
@@ -35,6 +35,17 @@ func _init() -> void:
 	h.avancer(1.0)
 	h.avancer(1.0)
 	verifier(h.attaquer(reg.heros.attaques.legere), "endurance revenue")
+	# Garde : parade dans la fenêtre, blocage après, garde brisée sans endurance
+	var g := Combattant.new(reg.heros)
+	g.garder()
+	g.avancer(0.05)
+	verifier(g.recevoir(28) == Combattant.Resultat.PARE and g.pv == reg.heros.pv and g.endurance == reg.heros.endurance, "parade au bon moment")
+	g.avancer(0.5)
+	verifier(g.recevoir(28) == Combattant.Resultat.BLOQUE and g.pv == reg.heros.pv and g.endurance < reg.heros.endurance, "blocage coûte de l'endurance")
+	g.recevoir(28)
+	g.recevoir(28)
+	g.recevoir(28)
+	verifier(g.etat == Combattant.Etat.CHOC and g.duree_choc == reg.heros.garde.brise, "garde brisée")
 	# Mutant : insensible aux coups pendant l'anticipation, puni pendant la récupération
 	var m := Combattant.new(reg.mutant)
 	m.attaquer(reg.mutant.attaque)
@@ -45,6 +56,10 @@ func _init() -> void:
 	m.avancer(0.01)
 	m.recevoir(20)
 	verifier(m.etat == Combattant.Etat.CHOC, "choc pendant la récupération")
+	var m2 := Combattant.new(reg.mutant)
+	m2.attaquer(reg.mutant.attaque)
+	m2.desequilibrer()
+	verifier(m2.etat == Combattant.Etat.CHOC and m2.desequilibre, "déséquilibré même en attaque")
 	# Partie automatique
 	scene = load("res://scenes/main.tscn").instantiate()
 	root.add_child(scene)

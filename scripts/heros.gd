@@ -7,6 +7,7 @@ const TAMPON := 0.25  # une action demandée un peu trop tôt part dès que poss
 var entree := Vector2.ZERO  # joystick, -1..1 (haut de l'écran = -Z)
 var tampon := ""
 var tampon_t := 0.0
+var garde_tenue := false  # bouton Garde maintenu
 
 
 func action(nom: String) -> void:
@@ -31,4 +32,8 @@ func _physics_process(dt: float) -> void:
 			tampon = ""
 	if tampon_t <= 0.0:
 		tampon = ""
+	if garde_tenue and tampon == "":
+		c.garder()
+	elif not garde_tenue:
+		c.lacher()
 	super(dt)

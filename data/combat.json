@@ -11,6 +11,8 @@
 			"legere": {"anticipation": 0.12, "actif": 0.12, "recuperation": 0.28, "anim": "taille", "degats": 20, "endurance": 15, "portee": 1.7, "angle": 110, "elan": 2.0, "arret": 0.05},
 			"lourde": {"anticipation": 0.42, "actif": 0.16, "recuperation": 0.45, "anim": "lourde", "degats": 45, "endurance": 30, "portee": 2.0, "angle": 140, "elan": 3.5, "arret": 0.1}
 		},
+		"garde": {"fenetre_parade": 0.18, "cout": 1.0, "regen": 0.3, "vitesse": 0.4, "brise": 0.9},
+		"riposte": 2.0,
 		"esquive": {"duree": 0.6, "invincible_debut": 0.06, "invincible_fin": 0.4, "vitesse": 5.5, "endurance": 22}
 	},
 	"mutant": {
@@ -21,6 +23,7 @@
 		"portee_attaque": 1.7,
 		"armure_pendant_attaque": true,
 		"choc": 0.3,
+		"desequilibre": 1.4,
 		"recul": 3.0,
 		"reapparition": 3.0,
 		"attaque": {"anticipation": 0.7, "actif": 0.15, "recuperation": 0.9, "anim": "attaque", "degats": 28, "portee": 2.0, "angle": 100, "elan": 5.0, "arret": 0.08}

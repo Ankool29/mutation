@@ -27,6 +27,7 @@ func _boutons() -> Dictionary:
 		"legere": [coin - Vector2(230, 230), 110.0, "Léger"],
 		"lourde": [coin - Vector2(470, 150), 90.0, "Lourd"],
 		"esquive": [coin - Vector2(170, 480), 90.0, "Esquive"],
+		"garde": [coin - Vector2(420, 400), 90.0, "Garde"],
 	}
 
 
@@ -39,7 +40,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			var nom := _bouton_sous(event.position)
-			if nom != "":
+			if nom == "garde":
+				appuyes[event.index] = nom
+				heros.garde_tenue = true
+			elif nom != "":
 				appuyes[event.index] = nom
 				heros.action(nom)
 			elif event.position.x < size.x * 0.5 and joy_doigt == -1:
@@ -47,6 +51,8 @@ func _input(event: InputEvent) -> void:
 				joy_centre = event.position
 				joy_pos = event.position
 		else:
+			if appuyes.get(event.index, "") == "garde":
+				heros.garde_tenue = false
 			appuyes.erase(event.index)
 			if event.index == joy_doigt:
 				joy_doigt = -1

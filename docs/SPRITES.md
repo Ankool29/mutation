@@ -4,7 +4,7 @@ Outil : `tools/pixellab_perso.py` (clé dans `PIXELLAB_API_KEY`). Identifiants :
 Taille : toile 64 px, vue « high top-down », affichés à 40 px par mètre (≈ 1,5 m).
 
 ## Compteur
-Utilisées pour Mutation : 214 générations. Solde de l'abonnement au 2026-12-15 : ≈ 388 / 2000 (partagé entre tous les projets).
+Utilisées pour Mutation : 244 générations. Solde de l'abonnement au 2026-12-15 : ≈ 388 / 2000 (partagé entre tous les projets).
 
 ## Personnages
 | Nom | Description (prompt) | Coût |
@@ -23,6 +23,8 @@ Commande : `python3 tools/pixellab_perso.py animer <nom> <anim> <modèle|"texte:
 | heros | taille (attaque légère) | texte : fast wide diagonal slash, swinging the longsword blade in a big arc in front of the body from right shoulder to left hip, blade extended forward | 8 |
 | heros | lourde | texte : slow powerful two-handed overhead sword strike, raising the sword high then smashing it down | 8 |
 | heros | roulade | texte : dives forward into a full somersault roll along the ground, tucks and rolls over completely, then springs back up onto both feet | 10 |
+| heros | garde | texte : raises the longsword into a defensive guard, blade held diagonally across the body in front, braced and ready, small breathing motion | 6 |
+| heros | parade | texte : quick parry, snaps the longsword sideways to deflect an incoming blow with the flat of the blade, sparks, then returns to guard | 6 |
 
 Remplacées (lame peu visible, roulade incomplète) : `legere`, `esquive` — `telecharger` les récupère encore : les supprimer de `sprites/heros/` après téléchargement.
 | heros | touche / mort | texte : recoils backward from a heavy hit, staggering / collapses to the ground, dead | 8 |

@@ -14,5 +14,7 @@
  "mutant:touche": "e434be44-edcc-4579-a1e9-e53b1a03f73d",
  "mutant:mort": "6842ec0c-7405-49d7-b2e1-99b45da4b98a",
  "heros:taille": "7361a1de-a042-4060-8ac2-fdef15288262",
- "heros:roulade": "4f1c6d1d-a6ae-4c1c-9ff3-dc9f7316855b"
+ "heros:roulade": "4f1c6d1d-a6ae-4c1c-9ff3-dc9f7316855b",
+ "heros:garde": "54efb8ab-c9d5-4b67-971d-67dcf31d991b",
+ "heros:parade": "79d1e724-c0a4-429c-94fe-9e5ed3b7077b"
 }

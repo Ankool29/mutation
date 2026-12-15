@@ -19,7 +19,7 @@ Godot 4.8 (vérifiée le 2026-12-15), GDScript, rendu Mobile, cible Galaxy S25 U
 - Monde en 3D simple (GridMap de blocs modulaires) habillé de textures pixel art ; personnages en `Sprite3D` (8 directions).
 
 ## Plan du code
-- `scripts/combattant.gd` (`Combattant`) : simulation pure d'un combattant (vie, endurance, états libre/attaque/esquive/choc/mort, phases d'attaque, invincibilité, armure).
+- `scripts/combattant.gd` (`Combattant`) : simulation pure d'un combattant (vie, endurance, états libre/attaque/esquive/choc/mort/garde, phases d'attaque, invincibilité, armure, parade et déséquilibre).
 - `scripts/personnage.gd` (`Personnage`) : corps dans le monde (déplacement, test des coups en arc, recul, sprite incliné face caméra, traînée `Trail3D`). `heros.gd` (`Heros`, joystick + tampon d'actions) et `ennemi.gd` (`Ennemi`, errance/poursuite/attaque, lueur) en héritent.
 - `scripts/hud.gd` (`Hud`) : joystick et boutons multi-doigts dessinés, barres, messages.
 - `scripts/main.gd` : construit la salle depuis `data/salle.txt` (GridMap, néons, cuves, particules), environnement (glow, brouillard, flou de profondeur), caméra, arrêt sur image, mort et réapparition. Scène : `scenes/main.tscn`.

@@ -23,12 +23,13 @@ var flash := 0.0
 var vues: Array[Texture2D] = []  # image fixe par direction (ordre de DIRECTIONS), si une animation manque
 var anims := {}  # nom -> 8 listes d'images (une par direction)
 var temps_anim := 0.0
+var parade_t := 0.0  # parade réussie : animation en cours
 
 
 func preparer(reglages: Dictionary, nom: String, couleur_traine: Color, inclinaison: float) -> void:
 	for d in DIRECTIONS:
 		vues.append(load("res://sprites/%s/%s.png" % [nom, d]))
-	for a in ["breathing_idle", "walking", "taille", "lourde", "attaque", "roulade", "touche", "mort"]:
+	for a in ["breathing_idle", "walking", "taille", "lourde", "attaque", "roulade", "touche", "mort", "garde", "parade"]:
 		var par_dir := []
 		for d in DIRECTIONS:
 			var images: Array[Texture2D] = []
@@ -71,6 +72,10 @@ func _physics_process(dt: float) -> void:
 			v = vitesse_voulue
 			if v.length() > 0.1:
 				face = v.normalized()
+		Combattant.Etat.GARDE:
+			v = vitesse_voulue * r.garde.vitesse
+			if v.length() > 0.05:
+				face = v.normalized()
 		Combattant.Etat.ATTAQUE:
 			if c.phase == Combattant.Phase.ACTIF:
 				v = face * c.attaque.elan
@@ -84,15 +89,23 @@ func _physics_process(dt: float) -> void:
 	_afficher(dt)
 
 
-func encaisser(degats: float, direction: Vector3) -> bool:
-	if not c.recevoir(degats):
-		return false
-	recul = direction * r.recul
-	flash = 0.12
-	if c.etat == Combattant.Etat.MORT:
-		forme.set_deferred("disabled", true)
-		mort.emit()
-	return true
+## direction : de l'attaquant vers moi.
+func encaisser(degats: float, direction: Vector3, attaquant: Personnage) -> Combattant.Resultat:
+	var res := c.recevoir(degats, face.dot(-direction) > 0.0)
+	match res:
+		Combattant.Resultat.TOUCHE:
+			recul = direction * r.recul
+			flash = 0.12
+			if c.etat == Combattant.Etat.MORT:
+				forme.set_deferred("disabled", true)
+				mort.emit()
+		Combattant.Resultat.BLOQUE:
+			recul = direction * r.recul * 0.5
+		Combattant.Resultat.PARE:
+			attaquant.c.desequilibrer()
+			attaquant.flash = 0.12
+			parade_t = 0.35
+	return res
 
 
 func reapparaitre(p: Vector3) -> void:
@@ -110,9 +123,11 @@ func _tester_coup() -> void:
 	d.y = 0.0
 	if d.length() > a.portee or rad_to_deg(face.angle_to(d)) > a.angle / 2.0:
 		return
-	if cible.encaisser(a.degats, d.normalized()):
+	var degats: float = a.degats * (r.get("riposte", 1.0) if cible.c.desequilibre else 1.0)
+	var res := cible.encaisser(degats, d.normalized(), self)
+	if res != Combattant.Resultat.RATE:
 		c.a_touche = true
-		coup_porte.emit(a.arret)
+		coup_porte.emit(0.18 if res == Combattant.Resultat.PARE else a.arret)
 
 
 func _afficher(dt: float) -> void:
@@ -136,10 +151,17 @@ func _afficher(dt: float) -> void:
 			progres = c.t / r.esquive.duree
 		Combattant.Etat.CHOC:
 			anim = "touche"
-			progres = c.t / r.choc
+			progres = c.t / c.duree_choc
+		Combattant.Etat.GARDE:
+			anim = "garde"
+			progres = minf(c.t / 0.25, 1.0)  # lève l'épée puis tient la pose
 		Combattant.Etat.MORT:
 			anim = "mort"
 			progres = minf(c.t, 1.0)
+	parade_t -= dt
+	if parade_t > 0.0:
+		anim = "parade"
+		progres = 1.0 - parade_t / 0.35
 	var images: Array = anims[anim][dir] if anims.has(anim) else []
 	if images.is_empty():
 		sprite.texture = vues[dir]
@@ -159,7 +181,7 @@ func _afficher(dt: float) -> void:
 			if c.invincible():
 				teinte = Color(0.85, 0.9, 1.25)
 		Combattant.Etat.CHOC:
-			teinte = Color(1.0, 0.6, 0.6)
+			teinte = Color(1.4, 1.25, 0.5) if c.desequilibre else Color(1.0, 0.6, 0.6)  # jaune : riposte possible
 	flash -= dt
 	if flash > 0.0:
 		teinte = Color(3.0, 3.0, 3.0)
