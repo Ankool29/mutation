@@ -59,11 +59,13 @@ def creer(nom, description):
     print(r["background_job_id"])
 
 
-def animer(nom, anim, modele, directions=None):
+def animer(nom, anim, modele, directions=None, images=None):
     d = ids()
     corps = {"character_id": d[nom], "animation_name": anim}
     if modele.startswith("texte:"):  # mouvement décrit : un seul mouvement 3D pour toutes les directions
         corps.update({"mode": "skeleton-v3", "action_description": modele[6:]})
+        if images:
+            corps["frame_count"] = int(images)
     else:
         corps["template_animation_id"] = modele
     if directions:

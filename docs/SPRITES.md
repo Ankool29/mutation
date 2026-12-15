@@ -4,7 +4,7 @@ Outil : `tools/pixellab_perso.py` (clé dans `PIXELLAB_API_KEY`). Identifiants :
 Taille : toile 64 px, vue « high top-down », affichés à 40 px par mètre (≈ 1,5 m).
 
 ## Compteur
-Utilisées pour Mutation : 184 générations. Solde de l'abonnement au 2026-12-15 : ≈ 388 / 2000 (partagé entre tous les projets).
+Utilisées pour Mutation : 214 générations. Solde de l'abonnement au 2026-12-15 : ≈ 388 / 2000 (partagé entre tous les projets).
 
 ## Personnages
 | Nom | Description (prompt) | Coût |
@@ -20,9 +20,11 @@ Commande : `python3 tools/pixellab_perso.py animer <nom> <anim> <modèle|"texte:
 |---|---|---|---|
 | heros | breathing_idle | modèle breathing-idle | 4 |
 | heros | walking | modèle walking | 6 |
-| heros | legere | texte : quick horizontal one-handed sword slash, then back to guard | 8 |
+| heros | taille (attaque légère) | texte : fast wide diagonal slash, swinging the longsword blade in a big arc in front of the body from right shoulder to left hip, blade extended forward | 8 |
 | heros | lourde | texte : slow powerful two-handed overhead sword strike, raising the sword high then smashing it down | 8 |
-| heros | esquive | texte : quick forward combat roll on the ground, then stands up | 8 |
+| heros | roulade | texte : dives forward into a full somersault roll along the ground, tucks and rolls over completely, then springs back up onto both feet | 10 |
+
+Remplacées (lame peu visible, roulade incomplète) : `legere`, `esquive` — `telecharger` les récupère encore : les supprimer de `sprites/heros/` après téléchargement.
 | heros | touche / mort | texte : recoils backward from a heavy hit, staggering / collapses to the ground, dead | 8 |
 | mutant | breathing_idle, walking, touche, mort | mêmes sources | 4-8 |
 | mutant | attaque | texte : raises its huge claw arm high then swipes it down violently | 8 |

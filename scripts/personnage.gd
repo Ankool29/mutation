@@ -28,7 +28,7 @@ var temps_anim := 0.0
 func preparer(reglages: Dictionary, nom: String, couleur_traine: Color, inclinaison: float) -> void:
 	for d in DIRECTIONS:
 		vues.append(load("res://sprites/%s/%s.png" % [nom, d]))
-	for a in ["breathing_idle", "walking", "legere", "lourde", "attaque", "esquive", "touche", "mort"]:
+	for a in ["breathing_idle", "walking", "taille", "lourde", "attaque", "roulade", "touche", "mort"]:
 		var par_dir := []
 		for d in DIRECTIONS:
 			var images: Array[Texture2D] = []
@@ -132,7 +132,7 @@ func _afficher(dt: float) -> void:
 			anim = c.attaque.anim
 			progres = c.t / (c.attaque.anticipation + c.attaque.actif + c.attaque.recuperation)
 		Combattant.Etat.ESQUIVE:
-			anim = "esquive"
+			anim = "roulade"
 			progres = c.t / r.esquive.duree
 		Combattant.Etat.CHOC:
 			anim = "touche"
